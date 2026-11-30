@@ -6,7 +6,7 @@ import time as py_time
 import requests
 
 # Configuração de Identidade Visual na Aba do Navegador
-st.set_page_config(page_title="marinote club", page_icon="💈", layout="centered")
+st.set_page_config(page_title="seu logo", page_icon="💈", layout="centered")
 
 st.markdown("""
     <style>
