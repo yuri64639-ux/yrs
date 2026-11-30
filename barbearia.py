@@ -47,7 +47,7 @@ def garantir_tabela_existe():
                 with conn.cursor() as cur:
                     cur.execute("SET search_path TO public;")
                     cur.execute("""
-                        CREATE TABLE IF NOT EXISTS public.agendamentos_marinote (
+                        CREATE TABLE IF NOT EXISTS public.agendamentos_barbearia (
                             id SERIAL PRIMARY KEY,
                             nome TEXT NOT NULL,
                             whatsapp TEXT NOT NULL,
@@ -67,7 +67,7 @@ garantir_tabela_existe()
 def enviar_notificacao_criacao(nome_cliente, data_agenda, horario, servico):
     """Dispara o push instantâneo para o celular no momento do clique"""
     try:
-        topico_secreto = "marinote_club_rec_alertas_gold_77"
+        topico_secreto = "barbearia_rec_alertas_gold_77"
         url = f"https://ntfy.sh{topico_secreto}"
         
         try:
@@ -89,7 +89,7 @@ def enviar_notificacao_criacao(nome_cliente, data_agenda, horario, servico):
         st.warning(f"Agendamento salvo, mas houve falha na notificação: {e}")
         return False
 
-st.markdown("""<div style='text-align: center; padding: 15px 0px;'><div style="font-family: 'Cinzel', serif; font-size: 38px; font-weight: 700; letter-spacing: 1px; background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">marinote club</div><div style='font-size: 12px; color: #8A8A8A; letter-spacing: 4px; text-transform: uppercase; margin-top: -3px;'>Agendamento de Clientes Online</div></div>""", unsafe_allow_html=True)
+st.markdown("""<div style='text-align: center; padding: 15px 0px;'><div style="font-family: 'Cinzel', serif; font-size: 38px; font-weight: 700; letter-spacing: 1px; background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">seu logo</div><div style='font-size: 12px; color: #8A8A8A; letter-spacing: 4px; text-transform: uppercase; margin-top: -3px;'>Agendamento de Clientes Online</div></div>""", unsafe_allow_html=True)
 st.write("---")
 
 c_nome = st.text_input("Seu Nome Completo:", placeholder="Digite seu nome aqui...")
@@ -113,11 +113,11 @@ if st.button("💾 Confirmar Meu Agendamento", type="primary"):
                 with conn:
                     with conn.cursor() as cur:
                         cur.execute("SET search_path TO public;")
-                        cur.execute("SELECT id FROM public.agendamentos_marinote WHERE data_agenda = %s AND horario = %s;", (d_str, h_str))
+                        cur.execute("SELECT id FROM public.agendamentos_barbearia WHERE data_agenda = %s AND horario = %s;", (d_str, h_str))
                         if cur.fetchone():
                             st.error("❌ Desculpe, este horário já está ocupado! Escolha outro momento.")
                         else:
-                            cur.execute("INSERT INTO public.agendamentos_marinote (nome, whatsapp, servico, data_agenda, horario) VALUES (%s, %s, %s, %s, %s);", (c_nome.strip(), c_whatsapp.strip(), s_agenda, d_str, h_str))
+                            cur.execute("INSERT INTO public.agendamentos_barbearia (nome, whatsapp, servico, data_agenda, horario) VALUES (%s, %s, %s, %s, %s);", (c_nome.strip(), c_whatsapp.strip(), s_agenda, d_str, h_str))
                             conn.commit()
                             st.success(f"🎉 Tudo certo, {c_nome}! Seu horário foi reservado!")
                             enviar_notificacao_criacao(c_nome.strip(), d_str, h_str, s_agenda)
